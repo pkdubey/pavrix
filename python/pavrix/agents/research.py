@@ -19,3 +19,13 @@ class ResearchAgent(BaseAgent):
 
     def write_paper(self, experiment: dict, format: str = "latex") -> str:
         return f"% Pavrix ResearchAgent ({format}) stub for {experiment.get('hypothesis', '')}"
+
+    def run(self, prompt: str) -> dict:
+        self.set_topic(prompt)
+        hyps = self.generate_hypotheses(n=2)
+        return {
+            "agent": self.name,
+            "prompt": prompt,
+            "hypotheses": hyps,
+            "response": "**ResearchAgent** formulated hypotheses for *" + prompt + "*:\n" + "\n".join(f"- {h}" for h in hyps),
+        }

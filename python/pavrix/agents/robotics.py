@@ -13,3 +13,12 @@ class RoboticsAgent(BaseAgent):
 
     def execute(self, plan: dict) -> bool:
         return bool(plan)
+
+    def run(self, prompt: str) -> dict:
+        plan = self.plan(prompt)
+        return {
+            "agent": self.name,
+            "prompt": prompt,
+            "plan": plan,
+            "response": f"**RoboticsAgent (`{self.robot_model}`)** planned trajectory for: *{prompt}*",
+        }

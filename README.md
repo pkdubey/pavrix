@@ -1,6 +1,8 @@
 <div align="center">
 
-# ⚡ PAVRIX
+<img src="./assets/pavrix-logo.png" width="120" alt="Pavrix Logo" />
+
+# PAVRIX
 
 ### *The Wind of Intelligence*
 
@@ -17,7 +19,7 @@ Built by **Pavan Kumar Dubey** · A **SoftBenderAI** (MSME) initiative
 [![Status](https://img.shields.io/badge/Status-Active%20Research-blue?style=flat-square)](#-roadmap)
 [![Version](https://img.shields.io/badge/Version-0.0.1--pre--alpha-orange?style=flat-square)](#-roadmap)
 
-**Chip Design · Drug Discovery · Robotics · AI Research · Programming · Content · Voice · Vision · Reasoning · Planning**  
+**Chip Design · Drug Discovery · Robotics · AI Research · Programming · Content · Voice · Vision · Image Gen · Reasoning · Planning**  
 *All in one. All yours. All Indian.*
 
 ---
@@ -302,7 +304,7 @@ tests = code.write_tests(pr)
 
 - **Long-form writing:** Books, technical reports, and essays (100K+ words)
 - **Multilingual transcreation:** 22 scheduled Indian languages + English + 30 global languages with tone/voice adaptation
-- **Creative & Media:** SEO structuring, storyboarding, shot lists, diffusion prompts, and timed narration scripts
+- **Creative & Media:** SEO structuring, storyboarding, shot lists, native `PavDiffusion` image generation (PNG), and timed narration scripts
 
 ```python
 content = pavrix.agents.ContentAgent()
@@ -312,6 +314,7 @@ article = content.write(
     tone="opinion",
     lang="hi",
 )
+img = content.generate_image("Futuristic Indian semiconductor fab at sunset", out_path="fab.png")
 ```
 
 ### ⑦ `VoiceAgent` 🎙️
@@ -330,7 +333,12 @@ voice.start_listening(wake_word="hey pavrix")
 ### ⑧ `GeneralAgent` 💬
 > *Default — everything else.*
 
-- Conversational orchestration, tool routing, local RAG (with PavMem), self-hosted web crawling/indexing, structured data (`JSON`/`CSV`/`SQL`), and multi-turn math & reasoning.
+- Conversational orchestration, tool routing, local RAG (with PavMem), **`PavSearch`** (self-hosted crawler + index returning ranked content snippets, related links, and related queries — no Google API), structured data (`JSON`/`CSV`/`SQL`), and multi-turn math & reasoning.
+
+```python
+results = pavrix.search("PavTok Hindi fertility")
+# -> ranked results (title, url, snippet), related_links, related_queries
+```
 
 ---
 
@@ -452,7 +460,7 @@ A dedicated reasoning architecture, not a chain-of-thought prompt wrapper.
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/pkdubey/pavrix.git
+git clone https://github.com/softbenderai/pavrix.git
 cd pavrix
 
 # 2. Build (Rust + C++ + Python)
@@ -473,7 +481,47 @@ pavrix serve --model ./models/pav-1 --port 8080
 
 # 7. Launch voice mode
 pavrix voice --model ./models/pav-1 --wake-word "hey pavrix"
+
+# 8. Generate an image (PavDiffusion)
+pavrix image --prompt "Futuristic Indian semiconductor fab at sunset" --out ./fab.png
+
+# 9. Search sovereign index (PavSearch — snippets + related links + related queries)
+pavrix search --query "PavTok Hindi"
+
+# 10. Launch Sovereign Web UI (Login required: Google / Apple / Email)
+PYTHONPATH="python;." python -m pavrix web --port 8080
 ```
+
+### Sovereign Web UI Features (`pavrix web`)
+- **Persistent Local Auth:** Sign in with Email/Password, Google, or Apple (persisted locally in `.pavrix_auth.json`)
+- **Automatic Intent Routing:** Automatically routes coding, silicon, research, drug discovery, robotics, and general queries (typo-tolerant)
+- **Multimodal Composer (`＋`):** Upload files/images (`📎`), capture live photos via **Pavrix Lens** (`📷`), use voice input/output (`🎙️` / `🔊`), toggle **`PavSearch`** (`🔍`), or generate PNGs via **`PavDiffusion`** (`🎨`)
+- **Multi-Source Web Synthesis:** Combines open-web summaries with accuracy ranking and self-learns into the local index
+
+### Run Pavrix Web UI Locally (`http://127.0.0.1:8080`)
+
+**Windows (Git Bash):**
+```bash
+PYTHONPATH="python;." python -m pavrix web --port 8080
+```
+
+**Windows (PowerShell):**
+```powershell
+$env:PYTHONPATH="python;."
+python -m pavrix web --port 8080
+```
+
+**Linux / macOS:**
+```bash
+PYTHONPATH="python:." python3 -m pavrix web --port 8080
+```
+
+**Run Unit Tests:**
+```bash
+PYTHONPATH="python;." python -m unittest discover -s tests -v
+```
+
+Then open **`http://127.0.0.1:8080`** in your browser.
 
 ### System Requirements
 
@@ -713,7 +761,7 @@ pavrix/
 │       └── 📂 research/             # Self-improve, federated, continuous learning
 │
 ├── 📂 voice/                        # 🎙️ ASR (Conformer+CTC), TTS (VITS), Wake-word, VAD
-├── 📂 vision/                       # 👁️ Vision encoder, CLIP-style aligner, OCR, docs
+├── 📂 vision/                       # 👁️ Vision & PavDiffusion image generation (`image_gen.py`)
 ├── 📂 configs/                      # ⚙️ Model, tokenizer, training, inference, agent YAMLs
 ├── 📂 data/                         # 📊 Data schemas (gitignored weights/corpora)
 ├── 📂 models/                       # 🧠 Trained weights (gitignored)

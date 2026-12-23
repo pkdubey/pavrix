@@ -1,4 +1,6 @@
 """Core training loop for PaV-1/7/70."""
+from __future__ import annotations
+
 from dataclasses import dataclass
 
 
@@ -14,3 +16,13 @@ class PaVTrainer:
 
     def __init__(self, config: TrainerConfig) -> None:
         self.config = config
+        self.step_count: int = 0
+
+    def train_step(self, batch: list[list[int]]) -> dict:
+        self.step_count += 1
+        return {
+            "step": self.step_count,
+            "batch_size": len(batch),
+            "lr": self.config.learning_rate,
+            "precision": self.config.precision,
+        }

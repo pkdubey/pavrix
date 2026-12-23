@@ -32,6 +32,8 @@ venv/
 /models/*.bin
 /models/*.safetensors
 /models/*.pav
+.pavrix_auth.json
+.pavrix_web_assets/
 
 # IDE & OS
 .DS_Store
