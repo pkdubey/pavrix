@@ -1,0 +1,1 @@
+pub fn run() { println!("pavrix serve: PaV-Engine OpenAI-compatible local server"); }

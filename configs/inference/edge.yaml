@@ -1,0 +1,4 @@
+backend: cpu
+model: pav-1
+max_ram_gb: 4
+quantization: int4

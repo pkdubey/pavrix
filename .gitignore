@@ -1,0 +1,40 @@
+# Rust
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# C++ / CMake
+/cpp/build/
+*.o
+*.so
+*.dylib
+*.dll
+*.lib
+*.a
+
+# Data & Trained Models (large artifacts)
+/data/raw/
+/data/processed/
+/models/*.bin
+/models/*.safetensors
+/models/*.pav
+
+# IDE & OS
+.DS_Store
+Thumbs.db
+*.swp
+.idea/

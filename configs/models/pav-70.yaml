@@ -1,0 +1,11 @@
+model: pav-70
+params_total: 70B
+params_active: 12B
+hidden_size: 8192
+num_layers: 80
+num_heads: 64
+num_kv_heads: 8
+moe_experts: 8
+moe_top_k: 2
+vocab_size: 128000
+context_length: 1048576

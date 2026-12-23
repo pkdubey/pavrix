@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PavrixCodeRecord",
+  "type": "object",
+  "required": ["id", "language", "content"],
+  "properties": {
+    "id": { "type": "string" },
+    "language": { "type": "string" },
+    "content": { "type": "string" }
+  }
+}

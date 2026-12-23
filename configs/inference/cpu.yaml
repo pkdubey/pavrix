@@ -1,0 +1,3 @@
+backend: cpu
+quantization: int8
+threads: 8

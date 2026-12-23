@@ -1,0 +1,9 @@
+[package]
+name = "pav-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+pav-common = { workspace = true }
+pav-kernels-sys = { workspace = true }

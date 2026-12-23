@@ -1,0 +1,1 @@
+pub fn run() { println!("pavrix bench: PaV-Engine kernel & throughput benchmark"); }

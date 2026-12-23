@@ -1,0 +1,15 @@
+[package]
+name = "pav-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "pavrix"
+path = "src/main.rs"
+
+[dependencies]
+pav-common = { workspace = true }
+pavtok = { workspace = true }
+pav-engine = { workspace = true }
+pav-guard = { workspace = true }

@@ -1,0 +1,1 @@
+pub fn run() { println!("pavrix init: workspace initialized (Phase 0 stub)"); }

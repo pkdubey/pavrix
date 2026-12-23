@@ -1,0 +1,1 @@
+pub fn run() { println!("pavrix voice: VoiceAgent wake-word listener"); }

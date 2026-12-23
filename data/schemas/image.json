@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PavrixImageRecord",
+  "type": "object",
+  "required": ["id", "path", "caption"],
+  "properties": {
+    "id": { "type": "string" },
+    "path": { "type": "string" },
+    "caption": { "type": "string" }
+  }
+}

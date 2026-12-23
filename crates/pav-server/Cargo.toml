@@ -1,0 +1,10 @@
+[package]
+name = "pav-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+pav-common = { workspace = true }
+pav-engine = { workspace = true }
+pav-guard = { workspace = true }

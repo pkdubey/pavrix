@@ -1,0 +1,22 @@
+tokenizer: pavtok
+vocab_size: 128000
+algorithm: byte_level_bpe
+languages:
+  - en
+  - hi
+  - bn
+  - ta
+  - te
+  - mr
+  - gu
+  - kn
+  - ml
+  - pa
+  - or
+special_tokens:
+  - "<img>"
+  - "<audio>"
+  - "<vid>"
+  - "<tool>"
+  - "<think>"
+  - "<answer>"

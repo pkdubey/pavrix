@@ -1,0 +1,1 @@
+pub fn run() { println!("pavrix tokenizer: PavTok 128K BPE trainer (Phase 0)"); }

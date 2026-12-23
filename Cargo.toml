@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/pav-common",
+    "crates/pav-kernels-sys",
+    "crates/pavtok",
+    "crates/pav-engine",
+    "crates/pav-mem",
+    "crates/pav-guard",
+    "crates/pav-cli",
+    "crates/pav-server",
+]
+
+[workspace.package]
+version = "0.0.1-alpha.0"
+edition = "2021"
+authors = ["Pavan Kumar Dubey <softbenderai@gmail.com>"]
+license = "MIT"
+repository = "https://github.com/softbenderai/pavrix"
+
+[workspace.dependencies]
+pav-common = { path = "crates/pav-common" }
+pav-kernels-sys = { path = "crates/pav-kernels-sys" }
+pavtok = { path = "crates/pavtok" }
+pav-engine = { path = "crates/pav-engine" }
+pav-mem = { path = "crates/pav-mem" }
+pav-guard = { path = "crates/pav-guard" }

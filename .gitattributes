@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.rs text diff=rust
+*.py text diff=python
+*.cu text diff=cpp
+*.h text diff=cpp
+*.sh text eol=lf

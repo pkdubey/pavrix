@@ -1,0 +1,1 @@
+pub fn handle_chat() -> &'static str { "chat/completions" }

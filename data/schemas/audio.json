@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PavrixAudioRecord",
+  "type": "object",
+  "required": ["id", "path", "lang", "transcript"],
+  "properties": {
+    "id": { "type": "string" },
+    "path": { "type": "string" },
+    "lang": { "type": "string" },
+    "transcript": { "type": "string" }
+  }
+}

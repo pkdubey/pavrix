@@ -1,0 +1,1 @@
+pub fn handle_completions() -> &'static str { "completions" }

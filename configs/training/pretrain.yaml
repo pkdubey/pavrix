@@ -1,0 +1,5 @@
+stage: pretrain
+precision: bf16
+optimizer: adaptive_adamw
+learning_rate: 3.0e-4
+weight_decay: 0.1

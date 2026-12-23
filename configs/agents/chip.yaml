@@ -1,0 +1,3 @@
+agent: chip
+default_pdk: sky130
+supported_hdls: [verilog, vhdl, systemverilog]
