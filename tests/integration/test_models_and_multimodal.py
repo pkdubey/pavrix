@@ -12,7 +12,7 @@ from pavrix.cli import main as cli_main
 from pavrix.model import build_pav1, build_pav7, build_pav70, build_pav_phone, rms_norm, swiglu
 from pavrix.model.attention import GroupedQueryAttention
 from pavrix.model.embeddings import UnifiedEmbedder
-from pavrix.model.pav70 import sparsity_ratio
+from pavrix.model.pav70 import PaV70Pipeline, sparsity_ratio
 from pavrix.model.rope import apply_rope
 from pavrix.model.ssm import SelectiveSSM
 from pavrix.server import handle_chat_completions, handle_image_generation
@@ -117,6 +117,9 @@ class TestModelsAndMultimodal(unittest.TestCase):
         self.assertEqual(mm["asr"]["bytes"], 4)
 
         self.assertLess(sparsity_ratio(), 0.2)
+        p70 = PaV70Pipeline()
+        self.assertEqual(len(p70.encode_long_context_position([1.0, 0.0], position=900_000)), 2)
+        self.assertEqual(p70.cluster_plan()["max_context"], 1_048_576)
 
 
 if __name__ == "__main__":
