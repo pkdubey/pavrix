@@ -106,3 +106,26 @@ class PavTok:
         if not words:
             return 0.0
         return len(self.encode(text)) / len(words)
+
+    def save(self, path: str) -> None:
+        """Save PavTok vocab size and learned BPE merges as JSON."""
+        import json
+        from pathlib import Path
+
+        payload = {
+            "vocab_size": self.vocab_size,
+            "merges": [[a, b, tid] for (a, b), tid in self.merges.items()],
+        }
+        p = Path(path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(payload), encoding="utf-8")
+
+    @classmethod
+    def load(cls, path: str) -> "PavTok":
+        """Load a saved PavTok JSON artifact."""
+        import json
+        from pathlib import Path
+
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        merges = {(int(a), int(b)): int(tid) for a, b, tid in data.get("merges", [])}
+        return cls(vocab_size=int(data.get("vocab_size", 128_000)), merges=merges)

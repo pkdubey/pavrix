@@ -26,3 +26,6 @@ class PaVTrainer:
             "lr": self.config.learning_rate,
             "precision": self.config.precision,
         }
+
+    def train_epoch(self, batches: list[list[list[int]]]) -> list[dict]:
+        return [self.train_step(b) for b in batches]

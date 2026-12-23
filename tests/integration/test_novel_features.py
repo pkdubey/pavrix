@@ -1,5 +1,6 @@
 import json
 import sys
+import tempfile
 import threading
 import unittest
 import urllib.error
@@ -36,7 +37,9 @@ from pavrix.reasoning.think import PavThink
 from pavrix.reasoning.verify import verify_artifact
 from pavrix.research.continuous_learning import ReplayBuffer, ewc_penalty
 from pavrix.research.federated import aggregate_deltas
-from pavrix.research.self_improve import generate_self_training_sample
+from pavrix.research.self_improve import SelfImprovementLoop, generate_self_training_sample
+from pavrix.training.data_loader import StreamingDataLoader
+from pavrix.training.trainer import PaVTrainer, TrainerConfig
 from pavrix.tools.executors.python import execute_python
 from pavrix.tools.executors.web import LocalWebIndex, rank_best_answer
 
@@ -172,6 +175,24 @@ class TestNovelFeaturesAndCore(unittest.TestCase):
         self.assertGreaterEqual(len(top_search["results"]), 1)
         self.assertEqual(handle_search({"query": "Pavrix"})["query"], "Pavrix")
         self.assertEqual(cli_main(["search", "--query", "PavTok"]), 0)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tok = PavTok()
+            tok.train(["Namaste भारत", "Namaste भारत"])
+            tok_path = str(Path(tmpdir) / "pavtok.json")
+            tok.save(tok_path)
+            loaded = PavTok.load(tok_path)
+            self.assertEqual(loaded.decode(loaded.encode("Namaste भारत")), "Namaste भारत")
+
+        batches = list(StreamingDataLoader(batch_size=2).iter_batches([[1, 2], [3, 4], [5, 6]]))
+        self.assertEqual(len(batches), 2)
+        epoch_logs = PaVTrainer(TrainerConfig()).train_epoch(batches)
+        self.assertEqual(len(epoch_logs), 2)
+        self.assertIsInstance(pavrix.model.build_pav1().predict_next_token([1, 2, 3]), int)
+
+        loop = SelfImprovementLoop()
+        self.assertFalse(loop.run_cycle("q", "a", 0.5))
+        self.assertTrue(loop.run_cycle("q", "a", 0.95))
 
     def test_web_ui_login_required_and_chat(self):
         srv = create_server("127.0.0.1", 0)

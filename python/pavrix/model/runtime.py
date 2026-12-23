@@ -29,6 +29,12 @@ class PaVModel:
             hidden.extend([0.0] * (dim - len(hidden)))
         return self.block.forward(hidden)
 
+    def predict_next_token(self, token_ids: list[int]) -> int:
+        """Project final hidden state to a deterministic vocabulary token ID."""
+        hidden = self.forward(token_ids)
+        score = sum(abs(v) * (i + 1) for i, v in enumerate(hidden))
+        return int(score * 100) % self.config.vocab_size
+
 
 def build_pav1() -> PaVModel:
     return PaVModel(PaV1Config())
