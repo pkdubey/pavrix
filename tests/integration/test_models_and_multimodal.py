@@ -12,6 +12,7 @@ from pavrix.cli import main as cli_main
 from pavrix.model import build_pav1, build_pav7, build_pav70, build_pav_phone, rms_norm, swiglu
 from pavrix.model.attention import GroupedQueryAttention
 from pavrix.model.embeddings import UnifiedEmbedder
+from pavrix.model.pav70 import sparsity_ratio
 from pavrix.model.rope import apply_rope
 from pavrix.model.ssm import SelectiveSSM
 from pavrix.server import handle_chat_completions, handle_image_generation
@@ -20,6 +21,7 @@ from pavrix.training.trainer import PaVTrainer, TrainerConfig
 from vision.clip_like import ContrastiveAligner
 from vision.document import DocumentParser
 from vision.encoder import VisionEncoder
+from vision.multimodal import MultimodalPipeline
 from vision.ocr import MultilingualOCR
 from voice.asr.attention_decoder import AttentionDecoder
 from voice.asr.conformer import ConformerEncoder
@@ -95,6 +97,26 @@ class TestModelsAndMultimodal(unittest.TestCase):
             srv_res = handle_image_generation({"prompt": "Namaste", "out_path": str(Path(tmpdir) / "srv.png")})
             self.assertEqual(srv_res["data"][0]["format"], "png")
             self.assertEqual(cli_main(["image", "--prompt", "Pavrix", "--out", str(Path(tmpdir) / "cli.png")]), 0)
+
+    def test_p1_p2_p3_p5_roadmap_pipelines(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            m1 = build_pav1()
+            gen = m1.generate([1, 2, 3], max_new_tokens=3)
+            self.assertEqual(len(gen), 6)
+            ckpt = Path(tmpdir) / "pav1.json"
+            m1.save_checkpoint(ckpt)
+            loaded = m1.load_checkpoint(ckpt)
+            self.assertEqual(loaded.config.vocab_size, 128_000)
+
+        m7 = build_pav7()
+        tool_res = m7.run_with_tools("Write Python code", ToolRegistry())
+        self.assertTrue(tool_res["has_registry"])
+
+        mm = MultimodalPipeline("hi").process("Namaste", audio_pcm=b"1234", num_image_patches=8)
+        self.assertEqual(mm["vision_tokens"], 9)
+        self.assertEqual(mm["asr"]["bytes"], 4)
+
+        self.assertLess(sparsity_ratio(), 0.2)
 
 
 if __name__ == "__main__":

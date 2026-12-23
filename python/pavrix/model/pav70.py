@@ -12,3 +12,11 @@ class PaV70Config:
     num_experts: int = 8
     top_k: int = 2
     max_context: int = 1_048_576
+    total_params_b: float = 70.0
+    active_params_b: float = 12.0
+
+
+def sparsity_ratio(cfg: PaV70Config | None = None) -> float:
+    """Return active-to-total parameter ratio for PaV-70 MoE."""
+    c = cfg or PaV70Config()
+    return c.active_params_b / c.total_params_b
